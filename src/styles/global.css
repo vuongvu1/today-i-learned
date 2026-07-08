@@ -1,0 +1,40 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --accent: #663399;
+  --border: #e5e5e5;
+  --maxw: 42rem;
+  font-family: Georgia, 'Merriweather', serif;
+  line-height: 1.7;
+}
+:root[data-theme='dark'] {
+  --bg: #16161a;
+  --fg: #e8e8e8;
+  --muted: #9a9a9a;
+  --accent: #b794f4;
+  --border: #2a2a30;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+main { max-width: var(--maxw); margin: 0 auto; padding: 1.5rem; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: 'Montserrat', system-ui, sans-serif; line-height: 1.25; }
+img { max-width: 100%; height: auto; }
+pre { padding: 1rem; border-radius: 6px; overflow-x: auto; }
+code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+:not(pre) > code { background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; }
+
+/* Shiki dual-theme: swap to dark tokens when data-theme=dark */
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}

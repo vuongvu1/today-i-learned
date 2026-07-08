@@ -1,0 +1,23 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+<header>
+  <a href="/" class="brand">Today I Learned</a>
+  <nav>
+    <a href="/post/">Posts</a>
+    <ThemeToggle />
+  </nav>
+</header>
+
+<style>
+  header {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 1rem; }
+</style>

@@ -1,0 +1,18 @@
+---
+interface Props { href: string; title: string; date: Date; description?: string; }
+const { href, title, date, description } = Astro.props;
+const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<article class="card">
+  <a href={href}><h2>{title}</h2></a>
+  <p class="date">{dateStr}</p>
+  {description && <p class="desc">{description}</p>}
+</article>
+
+<style>
+  .card { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .card h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .card a { text-decoration: none; }
+  .date { color: var(--muted); font-size: 0.85rem; margin: 0; }
+  .desc { margin: 0.4rem 0 0; }
+</style>
