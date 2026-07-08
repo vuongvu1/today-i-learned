@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Editor · Today I Learned">
+  <h1>New post</h1>
+  <div class="fields">
+    <label>Title <input id="title" type="text" /></label>
+    <label>Slug <input id="slug" type="text" /></label>
+    <label>Date <input id="date" type="text" /></label>
+    <label>Description <input id="description" type="text" /></label>
+  </div>
+  <div class="editor">
+    <textarea id="body" placeholder="Write markdown…"></textarea>
+    <div id="preview" class="preview"></div>
+  </div>
+  <button id="download" type="button">Download .md</button>
+
+  <script>
+    import { marked } from 'marked';
+    import { slugify, buildMarkdown } from '../../lib/post-md';
+
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const title = $('title'), slug = $('slug'), date = $('date'),
+          description = $('description'), body = $('body');
+    const preview = document.getElementById('preview')!;
+
+    date.value = new Date().toISOString();
+
+    let slugEdited = false;
+    slug.addEventListener('input', () => { slugEdited = true; });
+    title.addEventListener('input', () => {
+      if (!slugEdited) slug.value = slugify(title.value);
+    });
+
+    // ponytail: no DOMPurify — local single-user tool, self-authored content only.
+    const render = () => { preview.innerHTML = marked.parse(body.value) as string; };
+    body.addEventListener('input', render);
+    render();
+
+    document.getElementById('download')!.addEventListener('click', () => {
+      const md = buildMarkdown({
+        title: title.value,
+        date: date.value,
+        description: description.value,
+        body: body.value,
+      });
+      const name = (slug.value || slugify(title.value) || 'untitled') + '.md';
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+
+  <style>
+    .fields { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+    .fields label { display: grid; gap: 0.2rem; font-size: 0.85rem; color: var(--muted); }
+    input, textarea {
+      font: inherit; padding: 0.5rem; background: var(--bg); color: var(--fg);
+      border: 1px solid var(--border); border-radius: 6px; width: 100%;
+    }
+    .editor { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-height: 60vh; }
+    textarea { resize: vertical; min-height: 60vh; font-family: ui-monospace, monospace; }
+    .preview { border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; overflow-y: auto; }
+    #download { margin-top: 1rem; padding: 0.6rem 1rem; border: 1px solid var(--accent);
+      background: var(--accent); color: #fff; border-radius: 6px; cursor: pointer; }
+    @media (max-width: 40rem) { .editor { grid-template-columns: 1fr; } }
+  </style>
+</BaseLayout>

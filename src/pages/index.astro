@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const recent = (await getCollection('post'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 10);
+---
+<BaseLayout title="Today I Learned">
+  <h1>Today I Learned</h1>
+  <p class="intro">A place I share what I learned, probably interesting things.</p>
+  <h2>Recent</h2>
+  {recent.map((post) => (
+    <PostCard
+      href={`/post/${post.id}/`}
+      title={post.data.title}
+      date={post.data.date}
+      description={post.data.description}
+    />
+  ))}
+  <p><a href="/post/">View all posts →</a></p>
+</BaseLayout>
+
+<style>
+  .intro { color: var(--muted); }
+</style>
